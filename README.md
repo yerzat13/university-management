@@ -4,7 +4,8 @@ ID 37662
 FOR START!!!
 crud>src>main>java>com>yerzat>crud> (RUN) CrudApplication.java
 
-
+http://localhost:8080/ (FOR ALL)
+http://localhost:8080/students (FOR POSTMAN API's)!!!
 
 # University Management System
 
