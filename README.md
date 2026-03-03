@@ -1,0 +1,41 @@
+done by Abdrassulayev Yerzat SIS2313 
+ID 37662
+
+FOR START!!!
+crud>src>main>java>com>yerzat>crud> (RUN) CrudApplication.java
+
+
+
+# University Management System
+
+CRUD REST API for managing students, courses, profiles and lessons.
+
+## Features
+
+✔ Student CRUD  
+✔ Student ↔ Profile (One-to-One)  
+✔ Student ↔ Course (Many-to-Many)  
+✔ Course → Lesson (One-to-Many)  
+✔ REST API  
+✔ Validation  
+✔ H2 Database
+
+## API
+
+### Students
+POST /students  
+GET /students/{id}  
+DELETE /students/{id}  
+POST /students/{studentId}/courses/{courseId}
+
+### Courses
+POST /courses  
+GET /courses/{id}  
+POST /courses/{courseId}/lessons
+
+## Tech
+
+- Spring Boot  
+- Spring Data JPA  
+- H2 Database  
+- REST API
