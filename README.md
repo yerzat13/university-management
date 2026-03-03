@@ -7,6 +7,24 @@ crud>src>main>java>com>yerzat>crud> (RUN) CrudApplication.java
 http://localhost:8080/ (FOR ALL)
 http://localhost:8080/students (FOR POSTMAN API's)!!!
 
+
+
+Student>POST
+
+http://localhost:8080/students
+Body:
+{
+  "firstName": "Yerzat",
+  "lastName": "Abdrassulayev",
+  "email": "yerzat@gmail.com"
+}
+
+GET
+http://localhost:8080/students/1
+
+DELETE
+http://localhost:8080/students/1
+
 # University Management System
 
 CRUD REST API for managing students, courses, profiles and lessons.
