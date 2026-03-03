@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student CRUD</title>
+</head>
+<body>
+
+<h1>Students</h1>
+
+<ul id="studentList"></ul>
+
+<h2>Add / Update Student</h2>
+
+<input id="studentId" type="hidden">
+
+<input id="firstName" placeholder="First Name">
+<input id="lastName" placeholder="Last Name">
+<input id="email" placeholder="Email">
+
+<button onclick="saveStudent()">Save</button>
+
+<script>
+    async function loadStudents() {
+        const response = await fetch('/students');
+        const students = await response.json();
+
+        const list = document.getElementById('studentList');
+        list.innerHTML = '';
+
+        students.forEach(s => {
+            const li = document.createElement('li');
+
+            li.textContent = `${s.firstName} ${s.lastName} (${s.email}) `;
+
+            // кнопка редактировать
+            const editBtn = document.createElement('button');
+            editBtn.textContent = 'Edit';
+            editBtn.onclick = () => editStudent(s);
+
+            // кнопка удалить
+            const delBtn = document.createElement('button');
+            delBtn.textContent = 'Delete';
+            delBtn.onclick = () => deleteStudent(s.id);
+
+            li.appendChild(editBtn);
+            li.appendChild(delBtn);
+
+            list.appendChild(li);
+        });
+    }
+
+    async function saveStudent() {
+        const id = document.getElementById('studentId').value;
+
+        const student = {
+            firstName: document.getElementById('firstName').value,
+            lastName: document.getElementById('lastName').value,
+            email: document.getElementById('email').value
+        };
+
+        if (id) {
+            await fetch(`/students/${id}`, {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(student)
+            });
+        } else {
+            await fetch('/students', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(student)
+            });
+        }
+
+        clearForm();
+        loadStudents();
+    }
+
+    function editStudent(student) {
+        document.getElementById('studentId').value = student.id;
+        document.getElementById('firstName').value = student.firstName;
+        document.getElementById('lastName').value = student.lastName;
+        document.getElementById('email').value = student.email;
+    }
+
+    async function deleteStudent(id) {
+        await fetch(`/students/${id}`, { method: 'DELETE' });
+        loadStudents();
+    }
+
+    function clearForm() {
+        document.getElementById('studentId').value = '';
+        document.getElementById('firstName').value = '';
+        document.getElementById('lastName').value = '';
+        document.getElementById('email').value = '';
+    }
+
+    loadStudents();
+</script>
+
+</body>
+</html>
